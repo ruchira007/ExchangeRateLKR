@@ -22,6 +22,7 @@ import sys
 import argparse
 import pandas as pd
 from scrapers import run_all_scrapers, _demo_data
+from html_reporter import build_html
 from visualizer import (
     print_summary,
     plot_buy_sell_comparison,
@@ -80,7 +81,10 @@ def main():
     plot_rate_heatmap(df, rate_type="sell")
     plot_dashboard(df)
 
-    # ── Step 5: Historical (optional) ────────────────────────
+    # ── Step 5: HTML Report ───────────────────────────────────
+    build_html(df, output_path="output/results.html")
+
+    # ── Step 6: Historical (optional) ────────────────────────
     save_to_history(df)
     if args.history:
         print("\n📉 Generating historical fluctuation chart...")

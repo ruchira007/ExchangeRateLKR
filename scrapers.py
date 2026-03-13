@@ -488,24 +488,29 @@ def _demo_data():
         "SAR": (79.80,  82.50),
         "AED": (81.50,  84.00),
     }
+    # Adjustments are percentage offsets (+/-) applied to the midpoint.
+    # Using % keeps JPY (tiny values) and KWD (large values) both valid.
     banks = [
-        ("CBSL",             0.00,  0.00),
-        ("Commercial Bank",  0.50, -0.50),
-        ("HNB",             -0.30,  0.30),
-        ("Sampath Bank",     0.20, -0.20),
-        ("Seylan Bank",     -0.10,  0.10),
-        ("People's Bank",    0.40, -0.40),
-        ("Bank of Ceylon",  -0.20,  0.20),
-        ("DFCC Bank",        0.30, -0.30),
+        ("CBSL",            0.00),
+        ("Commercial Bank", 0.15),
+        ("HNB",            -0.10),
+        ("Sampath Bank",    0.08),
+        ("Seylan Bank",    -0.05),
+        ("People's Bank",   0.12),
+        ("Bank of Ceylon", -0.08),
+        ("DFCC Bank",       0.06),
     ]
 
-    for bank, buy_adj, sell_adj in banks:
+    for bank, pct_adj in banks:
         for currency, (buy, sell) in base.items():
+            mid = (buy + sell) / 2
+            half_spread = (sell - buy) / 2
+            adj = mid * pct_adj / 100
             data.append({
                 "bank": bank,
                 "currency": currency,
-                "buy":  round(buy  + buy_adj,  2),
-                "sell": round(sell + sell_adj, 2),
+                "buy":  round(mid - half_spread + adj, 2),
+                "sell": round(mid + half_spread + adj, 2),
                 "date": TODAY,
             })
 
